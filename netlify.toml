@@ -1,0 +1,33 @@
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "index, follow"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Prerender plugin for better SEO
+[[plugins]]
+  package = "netlify-plugin-prerender-spa"
+  
+  [plugins.inputs]
+  # Routes to prerender for SEO
+  routes = [
+    "/",
+    "/about",
+    "/contact",
+    "/estates",
+    "/research",
+    "/agribusiness", 
+    "/enterprise",
+    "/founder",
+    "/consultation",
+    "/properties",
+    "/courses",
+    "/publications"
+  ]
