@@ -1,6 +1,6 @@
-
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -149,10 +149,92 @@ const Enterprise = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-grow">
-        <section
+    <>
+      <Helmet>
+        {/* Basic SEO */}
+        <title>Festari Enterprise - Trading & Business Services | Festari Group Ltd</title>
+        <meta
+          name="description"
+          content="Festari Enterprise offers comprehensive trading and business services including retail, wholesale, distribution, and professional services across Africa."
+        />
+        <meta
+          name="keywords"
+          content="Festari Enterprise, trading services, business services, retail, wholesale, distribution, Africa trade, business development, Festari Group"
+        />
+        <link rel="canonical" href="https://www.festarigroup.com/enterprise" />
+        <meta name="robots" content="index, follow" />
+
+        {/* Open Graph */}
+        <meta property="og:title" content="Festari Enterprise - Trading & Business Services" />
+        <meta
+          property="og:description"
+          content="Comprehensive trading and business services for businesses and individuals across Africa. Explore our retail, wholesale, and professional service solutions."
+        />
+        <meta property="og:image" content="https://www.festarigroup.com/og-enterprise.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:url" content="https://www.festarigroup.com/enterprise" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_GH" />
+        <meta property="og:site_name" content="Festari Group Ltd" />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Festari Enterprise - Trading & Business Services" />
+        <meta
+          name="twitter:description"
+          content="Comprehensive trading and business services for businesses and individuals across Africa."
+        />
+        <meta name="twitter:image" content="https://www.festarigroup.com/og-enterprise.jpg" />
+        <meta name="twitter:url" content="https://www.festarigroup.com/enterprise" />
+
+        {/* Structured Data - Service Schema */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": "Festari Enterprise",
+            "description": "Comprehensive trading and business services for businesses and individuals across Africa",
+            "provider": {
+              "@type": "Organization",
+              "name": "Festari Group Ltd",
+              "url": "https://www.festarigroup.com"
+            },
+            "areaServed": {
+              "@type": "Place",
+              "name": "Africa"
+            },
+            "serviceType": ["Trading Services", "Business Services", "Retail", "Wholesale", "Distribution"],
+            "url": "https://www.festarigroup.com/enterprise"
+          })}
+        </script>
+
+        {/* Breadcrumb Schema */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.festarigroup.com"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Enterprise",
+                "item": "https://www.festarigroup.com/enterprise"
+              }
+            ]
+          })}
+        </script>
+      </Helmet>
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-grow">
+          <section
           className="relative py-20 text-white bg-cover bg-center"
           style={{
             backgroundImage: "url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&q=80')"
@@ -410,7 +492,8 @@ const Enterprise = () => {
         </section>
       </main>
       <Footer />
-    </div>
+      </div>
+    </>
   );
 };
 

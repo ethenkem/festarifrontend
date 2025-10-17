@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -87,10 +88,92 @@ const AgriBusiness = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-grow">
-        <section
+    <>
+      <Helmet>
+        {/* Basic SEO */}
+        <title>Festari Agribusiness - Sustainable Farming Solutions | Festari Group Ltd</title>
+        <meta
+          name="description"
+          content="Festari Agribusiness provides sustainable farming solutions, agricultural expertise, and modern farming technologies for optimal yield and growth across Africa."
+        />
+        <meta
+          name="keywords"
+          content="Festari Agribusiness, sustainable farming, agriculture, farming solutions, agribusiness, crop production, farm management, agricultural technology, Africa farming, Festari Group"
+        />
+        <link rel="canonical" href="https://www.festarigroup.com/agribusiness" />
+        <meta name="robots" content="index, follow" />
+
+        {/* Open Graph */}
+        <meta property="og:title" content="Festari Agribusiness - Sustainable Farming Solutions" />
+        <meta
+          property="og:description"
+          content="Sustainable farming solutions, agricultural expertise, and modern farming technologies for optimal yield and growth across Africa."
+        />
+        <meta property="og:image" content="https://www.festarigroup.com/og-agribusiness.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:url" content="https://www.festarigroup.com/agribusiness" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_GH" />
+        <meta property="og:site_name" content="Festari Group Ltd" />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Festari Agribusiness - Sustainable Farming Solutions" />
+        <meta
+          name="twitter:description"
+          content="Sustainable farming solutions, agricultural expertise, and modern farming technologies for optimal yield and growth."
+        />
+        <meta name="twitter:image" content="https://www.festarigroup.com/og-agribusiness.jpg" />
+        <meta name="twitter:url" content="https://www.festarigroup.com/agribusiness" />
+
+        {/* Structured Data - Service Schema */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": "Festari Agribusiness",
+            "description": "Sustainable farming solutions, agricultural expertise, and modern farming technologies for optimal yield and growth",
+            "provider": {
+              "@type": "Organization",
+              "name": "Festari Group Ltd",
+              "url": "https://www.festarigroup.com"
+            },
+            "areaServed": {
+              "@type": "Place",
+              "name": "Africa"
+            },
+            "serviceType": ["Sustainable Farming", "Agriculture", "Crop Production", "Farm Management", "Agricultural Technology"],
+            "url": "https://www.festarigroup.com/agribusiness"
+          })}
+        </script>
+
+        {/* Breadcrumb Schema */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.festarigroup.com"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Agribusiness",
+                "item": "https://www.festarigroup.com/agribusiness"
+              }
+            ]
+          })}
+        </script>
+      </Helmet>
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-grow">
+          <section
           className="relative py-20 text-white bg-cover bg-center"
           style={{
             backgroundImage: "url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&q=80')"
@@ -316,7 +399,8 @@ const AgriBusiness = () => {
         </section>
       </main>
       <Footer />
-    </div>
+      </div>
+    </>
   );
 };
 
