@@ -1,6 +1,7 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -142,11 +143,94 @@ const Research = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-grow mt-20">
-        {/* Updated hero section with background image and indigo overlay */}
-        <section
+    <>
+      <Helmet>
+        {/* Basic SEO */}
+        <title>Festari Research & Consultancy Institute - Professional Research Services | Festari Group Ltd</title>
+        <meta
+          name="description"
+          content="Festari Research & Consultancy Institute (FRCI) provides professional research services, mining engineering consultancy, and expert solutions across Africa."
+        />
+        <meta
+          name="keywords"
+          content="Festari Research, FRCI, research services, consultancy, mining engineering, professional services, research institute, Africa research, Festari Group"
+        />
+        <link rel="canonical" href="https://www.festarigroup.com/research" />
+        <meta name="robots" content="index, follow" />
+
+        {/* Open Graph */}
+        <meta property="og:title" content="Festari Research & Consultancy Institute - Professional Research Services" />
+        <meta
+          property="og:description"
+          content="Professional research services, mining engineering consultancy, and expert solutions for industries across Africa."
+        />
+        <meta property="og:image" content="https://www.festarigroup.com/og-research.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:url" content="https://www.festarigroup.com/research" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_GH" />
+        <meta property="og:site_name" content="Festari Group Ltd" />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Festari Research & Consultancy Institute" />
+        <meta
+          name="twitter:description"
+          content="Professional research services, mining engineering consultancy, and expert solutions across Africa."
+        />
+        <meta name="twitter:image" content="https://www.festarigroup.com/og-research.jpg" />
+        <meta name="twitter:url" content="https://www.festarigroup.com/research" />
+
+        {/* Structured Data - Research Organization Schema */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ResearchOrganization",
+            "name": "Festari Research & Consultancy Institute",
+            "alternateName": "FRCI",
+            "description": "Professional research services, mining engineering consultancy, and expert solutions",
+            "parentOrganization": {
+              "@type": "Organization",
+              "name": "Festari Group Ltd",
+              "url": "https://www.festarigroup.com"
+            },
+            "areaServed": {
+              "@type": "Place",
+              "name": "Africa"
+            },
+            "knowsAbout": ["Mining Engineering", "Research Services", "Professional Consultancy", "Technical Solutions"],
+            "url": "https://www.festarigroup.com/research"
+          })}
+        </script>
+
+        {/* Breadcrumb Schema */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.festarigroup.com"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Research & Consultancy",
+                "item": "https://www.festarigroup.com/research"
+              }
+            ]
+          })}
+        </script>
+      </Helmet>
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-grow mt-20">
+          {/* Updated hero section with background image and indigo overlay */}
+          <section
           className="relative py-20 text-white bg-cover bg-center"
           style={{
             backgroundImage: "url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=3000&auto=format&fit=crop')"
@@ -326,7 +410,8 @@ const Research = () => {
         </section>
       </main>
       <Footer />
-    </div>
+      </div>
+    </>
   );
 };
 

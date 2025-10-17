@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Building, Home, Key, Banknote, FileCheck, Search, CheckCircle, ChevronDown, Filter, MapPin, Briefcase, LineChart, MessageSquare, Scale, ClipboardList, User, Paintbrush, DollarSign, Flag } from 'lucide-react';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -173,11 +174,93 @@ const EstatesAgency = () => {
   });
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-grow">
-        <section 
-          className="relative py-20 bg-cover bg-center text-white"
+    <>
+      <Helmet>
+        {/* Basic SEO */}
+        <title>Festari Estates Agency - Premium Real Estate Services | Festari Group Ltd</title>
+        <meta
+          name="description"
+          content="Festari Estates Agency (FEA) offers premium real estate services including property sales, rentals, management, and expert real estate consultation across Africa."
+        />
+        <meta
+          name="keywords"
+          content="Festari Estates, FEA, real estate, property sales, property rentals, property management, real estate agency, properties for sale, properties for rent, Africa real estate, Festari Group"
+        />
+        <link rel="canonical" href="https://www.festarigroup.com/estates" />
+        <meta name="robots" content="index, follow" />
+
+        {/* Open Graph */}
+        <meta property="og:title" content="Festari Estates Agency - Premium Real Estate Services" />
+        <meta
+          property="og:description"
+          content="Premium real estate services including property sales, rentals, management, and expert consultation across Africa."
+        />
+        <meta property="og:image" content="https://www.festarigroup.com/og-estates.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:url" content="https://www.festarigroup.com/estates" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_GH" />
+        <meta property="og:site_name" content="Festari Group Ltd" />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Festari Estates Agency - Premium Real Estate Services" />
+        <meta
+          name="twitter:description"
+          content="Premium real estate services including property sales, rentals, management, and expert consultation."
+        />
+        <meta name="twitter:image" content="https://www.festarigroup.com/og-estates.jpg" />
+        <meta name="twitter:url" content="https://www.festarigroup.com/estates" />
+
+        {/* Structured Data - Real Estate Agency Schema */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "RealEstateAgent",
+            "name": "Festari Estates Agency",
+            "description": "Premium real estate services including property sales, rentals, management, and expert consultation",
+            "parentOrganization": {
+              "@type": "Organization",
+              "name": "Festari Group Ltd",
+              "url": "https://www.festarigroup.com"
+            },
+            "areaServed": {
+              "@type": "Place",
+              "name": "Africa"
+            },
+            "serviceType": ["Property Sales", "Property Rentals", "Property Management", "Real Estate Consultation"],
+            "url": "https://www.festarigroup.com/estates"
+          })}
+        </script>
+
+        {/* Breadcrumb Schema */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.festarigroup.com"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Estates Agency",
+                "item": "https://www.festarigroup.com/estates"
+              }
+            ]
+          })}
+        </script>
+      </Helmet>
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-grow">
+          <section 
+            className="relative py-20 bg-cover bg-center text-white"
           style={{
             backgroundImage: "url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&q=80')"
           }}
@@ -534,7 +617,8 @@ const EstatesAgency = () => {
         </section>
       </main>
       <Footer />
-    </div>
+      </div>
+    </>
   );
 };
 

@@ -143,6 +143,18 @@ const About = () => {
         <meta property="og:image" content="https://www.festarigroup.com/logo-icon-black.png" />
         <meta property="og:url" content="https://www.festarigroup.com/about" />
         <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_GH" />
+        <meta property="og:site_name" content="Festari Group Ltd" />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="About Festari Group Ltd | Innovating Africa's Future" />
+        <meta
+          name="twitter:description"
+          content="Discover Festari Group Ltd's innovative solutions across industries including education, agribusiness, real estate, and more."
+        />
+        <meta name="twitter:image" content="https://www.festarigroup.com/logo-icon-black.png" />
+        <meta name="twitter:url" content="https://www.festarigroup.com/about" />
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />
